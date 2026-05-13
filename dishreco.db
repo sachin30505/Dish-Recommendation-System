@@ -1,0 +1,63 @@
+-- ==============================
+-- CREATE TABLES (SAFE + FINAL)
+-- ==============================
+
+CREATE TABLE IF NOT EXISTS users(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE,
+    password TEXT
+);
+
+CREATE TABLE IF NOT EXISTS inventory(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    ingredient TEXT,
+    quantity REAL
+);
+
+CREATE TABLE IF NOT EXISTS dishes(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    dish_name TEXT
+);
+
+CREATE TABLE IF NOT EXISTS dish_ingredients(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    dish_id INTEGER,
+    ingredient TEXT,
+    quantity_per_person REAL
+);
+
+-- ✅ FINAL VERSION (USER-SPECIFIC)
+CREATE TABLE IF NOT EXISTS store_prices (
+    user_id INTEGER,
+    store TEXT,
+    ingredient TEXT,
+    price REAL,
+    PRIMARY KEY (user_id, store, ingredient)
+);
+
+-- ==============================
+-- OPTIONAL: DEFAULT DATA (SAFE)
+-- ==============================
+-- This is ONLY fallback data for first-time users
+-- Your app will auto-insert new ingredients anyway
+
+INSERT OR IGNORE INTO store_prices VALUES (1, 'Local Store', 'egg', 6);
+INSERT OR IGNORE INTO store_prices VALUES (1, 'BigBasket', 'egg', 5);
+INSERT OR IGNORE INTO store_prices VALUES (1, 'Amazon', 'egg', 8);
+
+INSERT OR IGNORE INTO store_prices VALUES (1, 'Local Store', 'milk', 30);
+INSERT OR IGNORE INTO store_prices VALUES (1, 'BigBasket', 'milk', 28);
+
+INSERT OR IGNORE INTO store_prices VALUES (1, 'Local Store', 'tomato', 20);
+INSERT OR IGNORE INTO store_prices VALUES (1, 'BigBasket', 'tomato', 18);
+
+INSERT OR IGNORE INTO store_prices VALUES (1, 'Local Store', 'onion', 25);
+INSERT OR IGNORE INTO store_prices VALUES (1, 'BigBasket', 'onion', 23);
+
+-- ==============================
+-- NORMALIZE (SAFE)
+-- ==============================
+
+UPDATE store_prices SET ingredient = LOWER(ingredient);

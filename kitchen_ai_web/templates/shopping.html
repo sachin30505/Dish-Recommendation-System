@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- 🔥 PAGE HEADER -->
+<div class="bg-white p-4 rounded shadow flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-700">
+        Shopping Recommendation
+    </h1>
+    <span class="text-gray-500">Best prices for your ingredients</span>
+</div>
+
+<!-- 🔥 ITEMS GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+{% for item in items %}
+
+<div class="bg-white p-6 rounded-xl shadow hover:shadow-xl transition">
+
+    <h2 class="text-lg font-semibold text-purple-600 capitalize">
+        {{ item.ingredient }}
+    </h2>
+
+    <div class="mt-3 space-y-1 text-gray-700">
+
+        <p>
+            🏪 Best Store: <b>{{ item.store }}</b>
+        </p>
+
+        <p>
+            💰 Unit Price: ₹{{ item.price }}
+        </p>
+
+        <p>
+            📦 Quantity: {{ item.quantity }}
+        </p>
+
+    </div>
+
+    <p class="font-bold text-green-600 mt-4 text-lg">
+        Cost: ₹{{ item.cost }}
+    </p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- 🔥 TOTAL COST CARD -->
+<div class="bg-white p-6 rounded-xl shadow mt-10 flex justify-between items-center">
+
+    <h2 class="text-xl font-semibold text-gray-700">
+        Total Cost
+    </h2>
+
+    <span class="text-3xl font-bold text-green-600">
+        ₹{{ total }}
+    </span>
+
+</div>
+
+{% endblock %}

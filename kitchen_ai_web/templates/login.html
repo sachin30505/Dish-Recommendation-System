@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>MyKitchen</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+.fadeOut{
+animation:fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+from{opacity:1}
+to{opacity:0}
+}
+
+</style>
+
+</head>
+
+<body class="bg-gradient-to-br from-purple-200 to-purple-400 min-h-screen flex items-center justify-center">
+
+
+<!-- Splash Screen -->
+
+<div id="splash" class="fixed inset-0 bg-white flex flex-col items-center justify-center">
+
+<img src="/static/logo.png" class="w-24 mb-4 animate-bounce">
+
+<h1 class="text-4xl font-bold text-purple-600">
+MyKitchen
+</h1>
+
+<p class="text-gray-500">
+Smart Kitchen Assistant
+</p>
+
+</div>
+
+
+<!-- Login -->
+
+<div id="login" class="hidden w-full max-w-md">
+
+<div class="bg-white rounded-2xl shadow-xl p-8">
+
+<div class="text-center mb-6">
+
+<img src="/static/logo.png" class="w-14 mx-auto mb-3">
+
+<h1 class="text-2xl font-bold text-gray-700">
+MyKitchen
+</h1>
+
+</div>
+
+
+<form method="POST" class="space-y-4">
+
+<input
+name="username"
+placeholder="Username"
+class="w-full border rounded-lg px-4 py-3"
+/>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+class="w-full border rounded-lg px-4 py-3"
+/>
+
+<button
+class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700">
+Login
+</button>
+
+</form>
+
+<div class="text-center mt-4">
+
+<a href="/register" class="text-purple-600 hover:underline">
+Create account
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+setTimeout(function(){
+
+document.getElementById("splash").classList.add("fadeOut")
+
+setTimeout(function(){
+
+document.getElementById("splash").style.display="none"
+document.getElementById("login").classList.remove("hidden")
+
+},900)
+
+},1800)
+
+</script>
+
+</body>
+</html>

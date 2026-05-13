@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- 🔥 PAGE HEADER -->
+<div class="bg-white p-4 rounded shadow flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-700">
+        Inventory Management
+    </h1>
+    <span class="text-gray-500">Manage your ingredients</span>
+</div>
+
+<!-- 🔥 ADD INGREDIENT CARD -->
+<div class="bg-white p-6 rounded-xl shadow mb-8">
+
+    <form method="POST" class="flex flex-wrap gap-4">
+
+        <input name="ingredient"
+        placeholder="Ingredient"
+        class="border p-3 rounded w-full md:w-1/3 focus:ring-2 focus:ring-purple-400">
+
+        <input name="quantity"
+        placeholder="Quantity"
+        class="border p-3 rounded w-full md:w-1/3 focus:ring-2 focus:ring-purple-400">
+
+        <button class="bg-purple-600 text-white px-6 py-3 rounded hover:bg-purple-700 transition">
+            ➕ Add Ingredient
+        </button>
+
+    </form>
+
+</div>
+
+<!-- 🔥 INVENTORY TABLE -->
+<div class="bg-white rounded-xl shadow overflow-hidden">
+
+    <table class="w-full">
+
+        <thead>
+            <tr class="border-b bg-gray-50 text-gray-600">
+                <th class="p-4 text-left">Ingredient</th>
+                <th class="p-4 text-left">Quantity</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in inventory %}
+
+            <tr class="border-b hover:bg-gray-50 transition">
+
+                <td class="p-4 capitalize">
+                    {{ item.ingredient }}
+                </td>
+
+                <td class="p-4 font-semibold text-purple-600">
+                    {{ item.quantity }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

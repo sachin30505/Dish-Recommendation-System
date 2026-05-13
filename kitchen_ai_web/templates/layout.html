@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>MyKitchen</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-gray-100 flex font-sans overflow-hidden">
+
+<!-- 🔥 GLOBAL LOADER -->
+<div id="loader" class="fixed inset-0 bg-white flex items-center justify-center z-50">
+    <h1 class="text-2xl text-purple-600 font-bold animate-pulse">
+        Loading MyKitchen...
+    </h1>
+</div>
+
+<!-- SIDEBAR -->
+<div class="w-64 bg-white shadow-2xl min-h-screen">
+
+    <div class="p-6 border-b">
+        <div class="flex items-center gap-3">
+            <img src="{{ url_for('static', filename='logo.png') }}" class="w-10 h-10">
+            <h1 class="text-xl font-bold text-gray-700">
+                MyKitchen
+            </h1>
+        </div>
+    </div>
+
+    <nav class="mt-6">
+
+        <a href="/dashboard"
+        class="flex items-center px-6 py-3 hover:bg-purple-100 transition rounded">
+        🏠 Dashboard
+        </a>
+
+        <a href="/inventory"
+        class="flex items-center px-6 py-3 hover:bg-purple-100 transition rounded">
+        📦 Inventory
+        </a>
+
+        <a href="/dishes"
+        class="flex items-center px-6 py-3 hover:bg-purple-100 transition rounded">
+        🍽 Dishes
+        </a>
+
+        <a href="/availability"
+        class="flex items-center px-6 py-3 hover:bg-purple-100 transition rounded">
+        ✔ Availability
+        </a>
+
+        <a href="/logout"
+        class="flex items-center px-6 py-3 text-red-500 hover:bg-red-100 transition rounded">
+        🚪 Logout
+        </a>
+
+    </nav>
+
+</div>
+
+<!-- MAIN AREA -->
+<div class="flex-1 flex flex-col h-screen">
+
+    <!-- 🔥 TOPBAR -->
+    <div class="bg-white shadow p-5 flex justify-between items-center">
+        <h2 class="text-xl font-semibold text-gray-700">
+            MyKitchen Dashboard
+        </h2>
+        <img src="{{ url_for('static', filename='logo.png') }}" class="w-8">
+    </div>
+
+    <!-- 🔥 POPUP MESSAGE (NEW FEATURE) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+
+        <div id="popup"
+        class="fixed top-5 right-5 bg-green-500 text-white px-6 py-3 rounded shadow-lg z-50">
+            {{ message }}
+        </div>
+
+        <script>
+            setTimeout(() => {
+                let popup = document.getElementById("popup");
+                if(popup){
+                    popup.style.display = "none";
+                }
+            }, 3000);
+        </script>
+
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- 🔥 PAGE CONTENT -->
+    <div class="flex-1 overflow-auto p-10">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</div>
+
+<!-- 🔥 FIXED LOADER SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    let loader = document.getElementById("loader");
+    if(loader){
+        loader.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

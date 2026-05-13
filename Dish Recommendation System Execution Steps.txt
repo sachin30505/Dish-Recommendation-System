@@ -1,0 +1,95 @@
+COMPLETE EXECUTION GUIDE (WEB + DESKTOP + EXE)
+
+--------------------------------------------
+1. RUN WEB APP
+--------------------------------------------
+
+Go to project folder:
+Kitchen Web App/
+
+Install dependencies:
+pip install flask pywebview pyinstaller
+
+Run app:
+python app.py
+
+Open in browser:
+http://127.0.0.1:5000
+
+
+--------------------------------------------
+2. RUN AS DESKTOP APP (NO BROWSER)
+--------------------------------------------
+
+Create file: desktop_app.py
+
+Paste this code:
+
+import threading
+import webview
+from app import app, initialize_database
+
+def run_flask():
+    initialize_database()
+    app.run(port=5000, debug=False, use_reloader=False)
+
+if __name__ == '__main__':
+    t = threading.Thread(target=run_flask)
+    t.daemon = True
+    t.start()
+
+    webview.create_window("Kitchen App", "http://127.0.0.1:5000")
+    webview.start()
+
+
+Run:
+python desktop_app.py
+
+
+--------------------------------------------
+3. BUILD EXE FILE
+--------------------------------------------
+
+IMPORTANT CHANGE IN app.py:
+
+Replace:
+
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+WITH:
+
+if getattr(sys, 'frozen', False):
+    BASE_DIR = sys._MEIPASS
+else:
+    BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+
+
+Delete old builds:
+dist/
+build/
+*.spec
+
+
+Build EXE:
+
+python -m PyInstaller --onefile --noconsole --add-data "kitchen_ai_web/templates;kitchen_ai_web/templates" --add-data "kitchen_ai_web/static;kitchen_ai_web/static" --add-data "dishreco.db;." desktop_app.py
+
+
+After build:
+Go to dist/
+
+Run:
+desktop_app.exe
+
+
+--------------------------------------------
+FINAL RESULT
+--------------------------------------------
+
+- Works without Python
+- No browser
+- Fully functional desktop app
+- Shareable .exe file
